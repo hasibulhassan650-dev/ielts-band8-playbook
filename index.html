@@ -2691,15 +2691,15 @@ const GDRIVE_SECTIONS = [
   },
   {
     id: 'sec-7',
-    title: 'Section 7 (Section C) — 8-Tier Zero-Fluff Stack (Self-Contained + Cambridge 21)',
-    tags: ['[VERIFIED]', '[UPDATED_NOV2026]', '[PERSONA_ADAPTED_R2]'],
-    body: `<p>All lessons, simulators, Bengali-L1 drills, and rubric audits execute locally in-app. For extra 170m endurance sittings use: (1) BC IELTS Ready Premium (40 free mocks upon BD booking) + IDP Familiarisation + ielts.org samples; (2) Official May 2023 Descriptors PDFs; (3–6) IELTS Advantage L/W1/W2 + Asad Yaqub Reading; (7) Keith Speaking Academy + in-app Booth; (8) <strong>Cambridge IELTS 21 Academic</strong> (16 Jul 2026, ISBN <code>9781009826723</code>) alongside Books 19–20 (Book 22 unreleased).</p>`
+    title: 'Section 7 (Section C) — Core Stack (Built-In Practice + Optional Cambridge 19–21)',
+    tags: ['Verified', '2026 Update', 'Dhaka CBT'],
+    body: `<p>All lessons, simulators, Bengali-L1 drills, and essay checks execute locally in-app. For extra timed endurance sittings use: (1) BC IELTS Ready Premium (4 tiles of 25 tests; up to 40 practice tests advertised) + IDP Familiarisation + ielts.org samples; (2) Official May 2023 Descriptors PDFs; (3–6) IELTS Advantage L/W1/W2 + Asad Yaqub Reading; (7) Keith Speaking Academy + Practice -> Speaking; (8) Optional extra books: <strong>Cambridge IELTS 19–21</strong>.</p>`
   },
   {
     id: 'sec-8',
-    title: 'Section 8 (Section D) — Calibrated Dhaka Timetable (Nov 28 – Dec 11/12, 2026)',
-    tags: ['[UPDATED_NOV2026]', '[PERSONA_ADAPTED_R2]'],
-    body: `<p>Anchored strictly on <strong>Saturday, 28 Nov 2026 (D1)</strong>. Supports <code>2026-12-11</code> (14 days: Taper Thu 10 Dec, Exam Fri 11 Dec; 2,815m/2,995m pre-exam) AND <code>2026-12-12</code> (15 days: Mock #5 Thu 10 Dec, Taper Fri 11 Dec, Exam Sat 12 Dec; 3,025m/3,205m pre-exam), plus automatic <code>fri_sat</code> vs <code>sat_sun</code> swap across Dec 4–6 while preserving <code>blockKey</code> gate state. Full interactive schedule live on Stage 02.</p>`
+    title: 'Section 8 (Section D) — Progress-Based Dhaka Timetable (Exam Dec 11 or Sat 12 Dec 2026)',
+    tags: ['2026 Update', 'Dhaka CBT'],
+    body: `<p>Progress-based 14/15-day schedule projecting forward from today at 3h workdays / 6h weekends toward your exam date. Supports <code>2026-12-12</code> (Sat 12 Dec 15-day plan, default) and <code>2026-12-11</code> (14-day plan), plus automatic <code>fri_sat</code> vs <code>sat_sun</code> weekend toggle while preserving your gate state. Full interactive schedule live on 15-day plan.</p>`
   },
   {
     id: 'sec-9',
@@ -3213,9 +3213,9 @@ function renderTaskGuideHtml(blockKey, idx) {
   const g = TASK_GUIDES[`${blockKey}_${idx}`];
   if (!g) return '';
   return `<div class="task-guide-box flex-col gap-xs text-xs">
-    <div><strong>Why this matters:</strong> <span class="text-muted">${esc(g.why)}</span></div>
-    <div><strong>DO THIS:</strong><ol class="task-guide-steps">${g.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
-    <div class="task-guide-done"><strong>You're done when:</strong> ${esc(g.done)}</div>
+    <div><strong>Why this matters:</strong> <span class="text-muted">${esc(cleanDisplayText(g.why))}</span></div>
+    <div><strong>DO THIS:</strong><ol class="task-guide-steps">${g.steps.map(s => `<li>${esc(cleanDisplayText(s))}</li>`).join('')}</ol></div>
+    <div class="task-guide-done"><strong>You're done when:</strong> ${esc(cleanDisplayText(g.done))}</div>
   </div>`;
 }
 
@@ -4541,6 +4541,51 @@ function esc(s) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+const VERDICT_LABELS = {
+  ACADEMIC_CORE: 'Core tactic',
+  UPDATED_NOV2026: '2026 update',
+  MYTH_CAUGHT: 'Myth caught',
+  CONFLICT_RESOLVED: 'Conflict resolved',
+  CAVEAT_AI: 'AI note',
+  CAVEAT_BIAS: 'Caveat',
+  CAVEAT_ROI: 'Lower ROI'
+};
+
+function cleanTagLabel(t) {
+  const map = {
+    '[VERIFIED]': 'Verified',
+    '[UPDATED_NOV2026]': '2026 Update',
+    '[PERSONA_ADAPTED_R2]': 'Dhaka CBT',
+    '[CAVEATED]': 'Caveat',
+    '[LIVE_WEB]': 'Verified',
+    '[SNIPPET]': 'Audited'
+  };
+  return map[t] || String(t ?? '').replace(/^\[|\]$/g, '');
+}
+
+function cleanDisplayText(s) {
+  return String(s ?? '')
+    .replace(/\bStage 00(?:\s+Today Focus)?/g, 'Today')
+    .replace(/\bStage 01(?:\s+Command(?:\s+&\s+Strategy)?)?/g, 'Score calculator')
+    .replace(/\bStage 02(?:\s+14\/15-Day Missions)?/g, '15-day plan')
+    .replace(/\bStage 03(?:\s+Strategy Lab)?/g, 'Rules & myths')
+    .replace(/\bStage 04(?:\s+(?:Writing Studio|Reading Simulator|Listening Simulator|Speaking Booth|Simulators))?/g, 'Practice')
+    .replace(/\bStage 05(?:\s+(?:Error Radar(?:\s+&\s+Mocks)?|5-Mock Command Center))?/g, 'Mistakes & mocks')
+    .replace(/\bStage 06(?:\s+(?:Video Vault|Vault))?/g, 'Library')
+    .replace(/40-Q Check My Answers/g, 'Check my answers')
+    .replace(/40-Item Checker/g, 'Check my answers')
+    .replace(/Paste External Essay/g, 'Paste IELTS Ready essay')
+    .replace(/On-Page Writing Diagnostic Engine/g, 'Check my essay')
+    .replace(/\[CAVEAT_AI\]:?\s*/g, 'AI note: ')
+    .replace(/\[CAVEAT:\s*([^\]]+)\]\s*/g, '$1: ')
+    .replace(/\[CONFLICT_RESOLVED\]:?\s*/g, 'Conflict resolved: ')
+    .replace(/\s*\[LIVE_WEB\]/g, ' (web-verified)')
+    .replace(/\[VERIFIED\]/g, 'Verified')
+    .replace(/\[UPDATED_NOV2026\]/g, '2026 Update')
+    .replace(/\[PERSONA_ADAPTED_R2\]/g, 'Dhaka CBT')
+    .replace(/\[CAVEATED\]/g, 'Caveat');
 }
 
 function roundHalf(v) {
@@ -5914,6 +5959,7 @@ function jumpAndFlash(selector) {
   setTimeout(() => {
     const el = document.querySelector(selector);
     if (!el) return;
+    if (el.tagName === 'DETAILS') el.open = true;
     let p = el.parentElement;
     while (p) {
       if (p.tagName === 'DETAILS') p.open = true;
@@ -7013,12 +7059,13 @@ function renderVideoPreviewBody(vidNum) {
   bodyEl.innerHTML = '';
 
   const cls = v.verdict === 'ACADEMIC_CORE' ? 'tag-primary' : (v.verdict === 'UPDATED_NOV2026' ? 'tag-success' : ((v.verdict === 'MYTH_CAUGHT' || v.verdict === 'CONFLICT_RESOLVED') ? 'tag-error' : 'tag-warning'));
+  const verdLbl = VERDICT_LABELS[v.verdict] || v.verdict;
   if (titleEl) titleEl.textContent = `#${v.id} · ${v.title}`;
   if (metaEl) {
-    metaEl.innerHTML = `<span class="tag-neutral">${esc(v.ch)}</span><span class="tag-neutral">${esc(v.mod)}</span><span class="tag-neutral tabular-nums">${esc(v.dur)}</span><span class="${cls}">${esc(v.verdict)}</span>`;
+    metaEl.innerHTML = `<span class="tag-neutral">${esc(v.ch)}</span><span class="tag-neutral">${esc(v.mod)}</span><span class="tag-neutral tabular-nums">${esc(v.dur)}</span><span class="${cls}">${esc(verdLbl)}</span>`;
   }
   if (noteEl) {
-    noteEl.innerHTML = `<strong>Audited Studio Takeaway:</strong><p class="text-muted">${esc(v.note)}</p>`;
+    noteEl.innerHTML = `<strong>Key takeaway:</strong><p class="text-muted">${esc(cleanDisplayText(v.note))}</p>`;
   }
 
   const safeWatchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(v.vid)}`;
@@ -7504,7 +7551,7 @@ function renderLab() {
       <div class="card-sub flex-col gap-sm text-xs">
         <h3>Section C · 8-Tier Zero-Fluff Stack (Self-Contained First + Official Archives)</h3>
         <div class="table-wrap" tabindex="0" role="region" aria-label="8-tier study stack table"><table><thead><tr><th>Skill / Role</th><th>Tier</th><th>Official / Free Source</th><th>Sprint Usage</th></tr></thead><tbody>
-          ${SECTION_C_STACK.map(s => `<tr><td><strong>${esc(s.role)}</strong></td><td><span class="tag-primary">${esc(s.tier)}</span></td><td>${s.links.map(l => `<div><a href="${esc(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])} &nearr;</a></div>`).join('')}</td><td>${esc(s.how)}</td></tr>`).join('')}
+          ${SECTION_C_STACK.map(s => `<tr><td><strong>${esc(s.role)}</strong></td><td><span class="tag-primary">${esc(s.tier)}</span></td><td>${s.links.map(l => `<div><a href="${esc(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])} &nearr;</a></div>`).join('')}</td><td>${esc(cleanDisplayText(s.how))}</td></tr>`).join('')}
         </tbody></table></div>
       </div>`;
   } else if (sub === 'myths') {
@@ -7514,14 +7561,17 @@ function renderLab() {
         <div class="flex-row">
           ${['All', 'Writing', 'Speaking', 'Format'].map(c => `<button class="pill-btn ${mythFilter === c ? 'active' : ''}" onclick="mythFilter='${c}';renderLab();">${c} (${c === 'All' ? 21 : MYTHS_CATALOG.filter(x => x.cat === c).length})</button>`).join('')}
         </div>
-        <span class="tag-primary">Showing ${filtered.length} of 21 Penalized Myths</span>
+        <span class="tag-primary">Showing ${filtered.length} of 21 myths</span>
       </div>
       <div class="grid-2 text-xs">
         ${filtered.map(m => `<div id="myth-card-${m.id}" class="card-sub flex-col gap-xs">
-          <div class="flex-between"><span class="tag-error">${esc(m.id)} · ${esc(m.cat)}</span></div>
+          <div class="flex-between"><span class="tag-error text-caption">${esc(m.id)} · ${esc(m.cat)}</span></div>
           <h4>${esc(m.myth)}</h4>
-          <p><strong>Official Reality:</strong> ${esc(m.reality)}</p>
-          <p class="text-success"><strong>Band 8+ Habit:</strong> ${esc(m.replace)}</p>
+          <p class="text-success"><strong>Band 8+ habit:</strong> ${esc(m.replace)}</p>
+          <details class="mt-xs">
+            <summary class="cursor-pointer font-semi text-primary">Why this costs marks</summary>
+            <p class="text-muted mt-xs">${esc(m.reality)}</p>
+          </details>
         </div>`).join('')}
       </div>`;
   } else if (sub === 'bengali') {
@@ -9992,25 +10042,16 @@ function renderVault() {
   if (clearBtn) {
     clearBtn.classList.toggle('hidden', !q && mod === 'All' && verd === 'All' && app === 'All');
   }
-  const verdictLabels = {
-    ACADEMIC_CORE: 'Core tactic',
-    UPDATED_NOV2026: '2026 update',
-    MYTH_CAUGHT: 'Myth caught',
-    CONFLICT_RESOLVED: 'Conflict resolved',
-    CAVEAT_AI: 'AI caveat',
-    CAVEAT_BIAS: 'Caveat',
-    CAVEAT_ROI: 'Lower ROI'
-  };
   document.getElementById('vault-grid').innerHTML = list.map(v => {
     const cls = v.verdict === 'ACADEMIC_CORE' ? 'tag-primary' : (v.verdict === 'UPDATED_NOV2026' ? 'tag-success' : ((v.verdict === 'MYTH_CAUGHT' || v.verdict === 'CONFLICT_RESOLVED') ? 'tag-error' : 'tag-warning'));
-    const verdLbl = verdictLabels[v.verdict] || v.verdict;
+    const verdLbl = VERDICT_LABELS[v.verdict] || v.verdict;
     return `<div id="video-card-${v.id}" class="card-sub flex-col gap-xs">
       <div class="flex-between">
         <strong>#${v.id} · ${esc(v.ch)} (${esc(v.dur)})</strong>
         <span class="${cls} text-caption">${esc(verdLbl)}</span>
       </div>
       <div class="font-bold">${esc(v.title)}</div>
-      <p class="text-muted">${esc(v.note)}</p>
+      <p class="text-muted">${esc(cleanDisplayText(v.note))}</p>
       <div class="flex-between">
         <div class="flex-row"><span class="tag-neutral text-caption">${esc(v.mod)}</span><button type="button" class="pill-btn" onclick="openVideoPreviewModal(${v.id})" aria-label="Watch preview for Video #${v.id}">Watch preview</button><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">YouTube &nearr;</a></div>
         <label class="flex-row cursor-pointer" style="gap:4px;"><input type="checkbox" ${state.appliedVideos[v.id] ? 'checked' : ''} onchange="state.appliedVideos[${v.id}]=!state.appliedVideos[${v.id}];saveState();renderVault();" /><span>Applied</span></label>
@@ -10020,13 +10061,13 @@ function renderVault() {
 }
 
 function renderPlaybookDoc() {
-  document.getElementById('playbook-doc-body').innerHTML = GDRIVE_SECTIONS.map(sec =>
-    `<details id="${sec.id}" open class="card-sub flex-col gap-xs">
+  document.getElementById('playbook-doc-body').innerHTML = GDRIVE_SECTIONS.map((sec, idx) =>
+    `<details id="${sec.id}" ${idx === 0 ? 'open' : ''} class="card-sub flex-col gap-xs">
       <summary class="cursor-pointer flex-between font-bold text-primary">
         <span>${esc(sec.title)}</span>
-        <span class="flex-row">${sec.tags.map(t => `<span class="tag-neutral">${esc(t)}</span>`).join('')}</span>
+        <span class="flex-row">${sec.tags.map(t => `<span class="tag-neutral text-caption">${esc(cleanTagLabel(t))}</span>`).join('')}</span>
       </summary>
-      <div class="mt-xs flex-col gap-xs">${sec.body}</div>
+      <div class="mt-xs flex-col gap-xs">${cleanDisplayText(sec.body)}</div>
     </details>`
   ).join('');
 
@@ -10043,7 +10084,7 @@ function renderPlaybookDoc() {
           const k = 'lnk_' + l.id;
           return `<label class="card p-sm flex-row cursor-pointer" style="align-items:flex-start;">
             <input type="checkbox" ${state.reviewedLinks[k] ? 'checked' : ''} onchange="state.reviewedLinks['${k}']=!state.reviewedLinks['${k}'];saveState();" />
-            <span style="flex:1;"><span class="tag-neutral">${esc(l.group.split('(')[0].trim())}</span> <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)} &nearr;</a> <span class="text-muted">${esc(l.tag)}</span></span>
+            <span style="flex:1;"><span class="tag-neutral text-caption">${esc(l.group.split('(')[0].trim())}</span> <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)} &nearr;</a> <span class="text-muted text-caption">${esc(cleanTagLabel(l.tag))}</span></span>
           </label>`;
         }).join('')}
       </div>
