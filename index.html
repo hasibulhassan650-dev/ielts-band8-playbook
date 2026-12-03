@@ -1653,7 +1653,7 @@ html.zen-mode #zen-btn[aria-pressed="true"] {
             </div>
           </div>
           <div class="flex-row" role="tablist" aria-label="Practice skills" style="border-bottom:1px solid var(--card-border);padding-bottom:8px;">
-            <button id="sim-btn-writing" class="pill-btn active" role="tab" aria-selected="true" aria-controls="sim-writing" onclick="switchSimMode('writing')">Writing (15)</button>
+            <button id="sim-btn-writing" class="pill-btn active" role="tab" aria-selected="true" aria-controls="sim-writing" onclick="switchSimMode('writing')">Writing (16)</button>
             <button id="sim-btn-reading" class="pill-btn" role="tab" aria-selected="false" aria-controls="sim-reading" onclick="switchSimMode('reading')">Reading (40 Qs)</button>
             <button id="sim-btn-listening" class="pill-btn" role="tab" aria-selected="false" aria-controls="sim-listening" onclick="switchSimMode('listening')">Listening (16 Qs)</button>
             <button id="sim-btn-speaking" class="pill-btn" role="tab" aria-selected="false" aria-controls="sim-speaking" onclick="switchSimMode('speaking')">Speaking (15)</button>
@@ -1704,6 +1704,14 @@ html.zen-mode #zen-btn[aria-pressed="true"] {
                 <textarea id="wdojo-text" rows="13" aria-label="Writing essay draft editor" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Draft here with browser spellcheck OFF. Press Enter twice between paragraphs..." oninput="analyzeWriting('wdojo')"></textarea>
                 <div id="wdojo-metrics" class="flex-row text-xs"></div>
                 <div id="wdojo-diagnostics" class="card p-sm flex-col gap-xs text-xs"></div>
+                <details id="wdojo-proofread-gate" class="card p-sm flex-col gap-xs text-xs">
+                  <summary class="cursor-pointer font-semi text-primary">3-Minute Final Proofread Gate (Pre-Submit Check)</summary>
+                  <div class="flex-col gap-xs mt-xs">
+                    <label class="flex-row cursor-pointer"><input type="checkbox" /><span><strong>Minute 1:</strong> Clear thesis in Para 1 (sentence 2–3) + ~40w Para 4 Conclusion with zero new ideas or proverbs.</span></label>
+                    <label class="flex-row cursor-pointer"><input type="checkbox" /><span><strong>Minute 2:</strong> Plural agreement (<em>people/jobs/businesses have/do</em>), zero <em>when + will</em>, and zero <em>though...but</em>.</span></label>
+                    <label class="flex-row cursor-pointer"><input type="checkbox" /><span><strong>Minute 3:</strong> Check 10 spelling traps (<em>people, employees, clerical, similar, necessary, tech-savvy</em>), clean punctuation spacing, and uppercase <em>I / AI</em>.</span></label>
+                  </div>
+                </details>
                 <div class="flex-row">
                   <button class="btn-primary" onclick="analyzeWriting('wdojo', true)">Check my essay</button>
                   <button id="wdojo-paste-ext-btn" type="button" class="pill-btn" aria-expanded="false" onclick="toggleExternalEssayBox()">Paste IELTS Ready essay</button>
@@ -1910,6 +1918,24 @@ html.zen-mode #zen-btn[aria-pressed="true"] {
               <strong>8 Non-Carryover Personal Dhaka Story Anchors (Editable &amp; Persisted)</strong>
               <div id="anchors-grid" class="grid-4 text-xs"></div>
             </div>
+
+            <details id="speaking-personal-fixes" class="card-sub flex-col gap-xs text-xs">
+              <summary class="cursor-pointer font-semi text-primary">Your Personal Mock #1 Fixes (4 Grammar/Lexis Slips + 30/60/30 Timing)</summary>
+              <div class="grid-2 mt-xs">
+                <div class="card p-sm flex-col gap-xs">
+                  <strong>Grammar &amp; Lexical Upgrades</strong>
+                  <div>&bull; Drop <em>"but"</em> after <em>"though/although"</em>.</div>
+                  <div>&bull; Lock agreement: <em>most people don't / the film industry is / reels weren't / things that are</em>.</div>
+                  <div>&bull; Uncountables: <em>music</em> (not <em>musics</em>), <em>action films / fight scenes</em>, <em>very stimulating</em>, <em>much time / many books</em>.</div>
+                </div>
+                <div class="card p-sm flex-col gap-xs">
+                  <strong>Part 1, Follow-Up &amp; Part 2 Timing</strong>
+                  <div>&bull; <strong>Part 1:</strong> Land cleanly in 15–20s (avoid mid-clause trailing off).</div>
+                  <div>&bull; <strong>Follow-up:</strong> Answer the exact question word (<em>when/how</em>) inside the first 5 seconds.</div>
+                  <div>&bull; <strong>Part 2 (Primal Fear &amp; all cards):</strong> 30s Setup &rarr; 60s Twist &rarr; 30s Personal Impact (not 100% plot summary).</div>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -2067,6 +2093,7 @@ html.zen-mode #zen-btn[aria-pressed="true"] {
           <!-- 5D: MOCKS & CHECKER -->
           <div id="radar-mocks" class="hidden flex-col gap-md">
             <div id="mocks-readiness-gates" class="card-sub flex-col gap-xs text-xs"></div>
+            <div id="personal-diagnostic-summary" class="flex-col gap-sm text-xs"></div>
 
             <div class="grid-2">
               <div class="card-sub flex-col gap-sm text-xs">
@@ -2175,6 +2202,28 @@ html.zen-mode #zen-btn[aria-pressed="true"] {
               <div id="vault-count-label" class="text-xs font-bold text-primary">Showing 60 of 60 audited videos</div>
               <button id="vault-clear-filters-btn" class="pill-btn hidden" onclick="clearVaultFilters()">Show All 60 Videos</button>
             </div>
+            <details id="priority-watch-queue" class="card-sub flex-col gap-xs text-xs">
+              <summary class="cursor-pointer font-semi text-primary">Dec 3–12 Priority Watch &amp; Reading Queue (7 Targeted Clips + 3 Core Guides)</summary>
+              <div class="grid-2 mt-xs">
+                <div class="card p-sm flex-col gap-xs">
+                  <strong>Priority Video Queue</strong>
+                  <div>&bull; <a href="https://www.youtube.com/watch?v=1JnMFXMwzCY" target="_blank" rel="noopener noreferrer">Writing T2 Strategy (29m) &nearr;</a></div>
+                  <div>&bull; <a href="https://www.youtube.com/watch?v=rXVR-nE2jvw" target="_blank" rel="noopener noreferrer">Writing T2 Band 9 Body Paragraphs (36m) &nearr;</a></div>
+                  <div>&bull; <a href="https://www.youtube.com/watch?v=lpF5_EZIKVE" target="_blank" rel="noopener noreferrer">Listening Band 9 Tips (13m) &nearr;</a></div>
+                  <div>&bull; <a href="https://www.youtube.com/watch?v=vpmJTSntyVw" target="_blank" rel="noopener noreferrer">Listening MCQ Strategy (11m) &nearr;</a></div>
+                  <div>&bull; <a href="https://www.youtube.com/watch?v=qywjKFDMhcM" target="_blank" rel="noopener noreferrer">Writing T1 Academic 8+ (30m) &nearr;</a></div>
+                  <div>&bull; <a href="https://www.youtube.com/watch?v=7uyRAfXbHFs" target="_blank" rel="noopener noreferrer">Speaking Band 8.5 Mock — IELTS Advantage (27m) &nearr;</a></div>
+                  <div>&bull; <a href="https://www.youtube.com/watch?v=A53fe3e0PcE" target="_blank" rel="noopener noreferrer">Speaking Band 8.5 Mock — Keith (18m) &nearr;</a></div>
+                </div>
+                <div class="card p-sm flex-col gap-xs">
+                  <strong>Reddit Core Guides &amp; Practice Sources</strong>
+                  <div>&bull; <a href="https://www.reddit.com/r/IELTS/comments/1whna85/ielts_80_overall_my_tips_strategies_for_students/" target="_blank" rel="noopener noreferrer">r/IELTS Overall 8.0 Strategy &nearr;</a></div>
+                  <div>&bull; <a href="https://www.reddit.com/r/IELTS_Guide/comments/ubehmr/how_to_get_an_8_in_the_ielts_writing_exam/" target="_blank" rel="noopener noreferrer">r/IELTS_Guide Writing 8.0 &nearr;</a></div>
+                  <div>&bull; <a href="https://www.reddit.com/r/IELTS_Guide/comments/125swhq/why_is_my_writing_score_so_low_task_1/" target="_blank" rel="noopener noreferrer">r/IELTS_Guide Task 1 Audit &nearr;</a></div>
+                  <div class="text-muted mt-xs">Full 60-video archive remains searchable below; stick to BC IELTS Ready Premium &amp; optional Cambridge 12–21 mocks.</div>
+                </div>
+              </div>
+            </details>
             <div id="vault-grid" class="grid-2"></div>
           </div>
 
@@ -3885,6 +3934,22 @@ const WRITING_PROMPTS = [
     ]
   },
   {
+    id: 't2_ai_emp',
+    type: 'T2',
+    archetype: 'Discussion + Opinion (Band 7.5 Upgrade)',
+    mins: 40,
+    cat: 'Task 2 Discussion + Opinion — AI & Employment (Your Dec 1 Drill · Band 7.5 Upgrade)',
+    prompt: 'Artificial intelligence is advancing rapidly and automating routine office work. Some believe AI will destroy more jobs than it creates, while others argue it will generate more skilled employment. Discuss both views and give your own opinion.',
+    blueprint: 'Your Progression: Drill #1 (Nov 30, 275w, Band 5.5) -> Drill #2 (Dec 1, 256w, Band 6.0) -> Target Band 7.0–7.5. Para 1: Paraphrase + explicit thesis in final sentence | Body 1: Entry-level clerical jobs shrinking + specific example | Body 2: New startups & skilled AI-auditing demand + specific example | Para 4 (~40w): Restate thesis cleanly with zero new ideas or proverbs.',
+    model: "Artificial intelligence is advancing rapidly and has already begun automating routine work such as searching, paraphrasing, and basic problem-solving. While this shift is clearly reducing entry-level roles, I believe AI will ultimately generate more skilled employment than it eliminates as businesses build new workflows around it.\n\nOn the one hand, AI is undeniably shrinking traditional junior positions. Entry-level employees typically spend most of their time executing repetitive tasks while learning on the job. Because modern AI tools can perform this work many times faster, companies are hiring far fewer graduates for basic clerical roles such as typing, formatting, and routine data entry. For example, routine bookkeeping spreadsheets, meeting transcripts, and initial client correspondence are increasingly handled through automated workflows rather than hiring large cohorts of junior trainees each quarter.\n\nOn the other hand, AI is lowering the barrier to launching new businesses and creating fresh demand for skilled workers. Startups no longer face a major knowledge bottleneck; instead, they need employees who can articulate complex problems clearly, write effective prompts, and carefully audit AI outputs before client delivery. For example, small tech and finance teams now hire dedicated, curious generalists to connect existing software tools and automate manual operations, freeing senior staff to focus on process development, product strategy, and creative client solutions rather than being bogged down by repetitive paperwork.\n\nIn conclusion, although AI will continue to displace routine clerical jobs, its ability to amplify human judgement and support nimble companies means it will create more skilled roles than it destroys—provided workers keep adapting.",
+    annotations: [
+      { tag: 'TR', note: 'Upgraded from your Drill #1 (5.5) & Drill #2 (6.0) ideas: explicit opinion sits right in Para 1, both body paragraphs use concrete examples, and Para 4 (~37w) mirrors the intro thesis with zero new ideas.' },
+      { tag: 'CC', note: 'Replaces "On the contrast" / "In the conclusion" with clean "On the one hand / On the other hand / In conclusion" and invisible referencing ("this shift", "this work").' },
+      { tag: 'LR/GRA', note: 'Fixes "fasten -> accelerate", "freshers -> graduates", "clerical / employees / people", plural agreement ("businesses / generalists / teams"), and eliminates "when + will" and "though...but".' },
+      { tag: '3m-Gate', note: '272 words across 4 balanced paragraphs — target 260–300w with clean punctuation spacing and proper I / AI capitalization.' }
+    ]
+  },
+  {
     id: 't2_op1',
     type: 'T2',
     archetype: 'Opinion (100% One Side)',
@@ -4033,7 +4098,7 @@ const WRITING_PROMPTS = [
 const ANCHORS_DEFAULT = [
   { id: 'a1', title: '1. Cross-Team Work Deadline', txt: 'Coordinating an urgent client or team slide deck in Dhaka when two teammates\' formatting and data versions clashed before submission.' },
   { id: 'a2', title: '2. Inspiring Dhaka Mentor', txt: 'A senior colleague or university professor in Dhaka who taught me to explain complex ideas clearly without hiding behind jargon.' },
-  { id: 'a3', title: '3. Practical Skill / Non-Fiction Book', txt: 'Mastering keyboard automation shortcuts and reading a favorite science or biography book on weekends.' },
+  { id: 'a3', title: '3. Favourite Film (Primal Fear · 30/60/30)', txt: 'Primal Fear (Edward Norton): 30s Setup (when/why I watched it) -> 60s Twist (courtroom tension, protagonist/antagonist reveal) -> 30s Personal Impact (feeling the movie rather than just thinking; no 100% plot dump).' },
   { id: 'a4', title: '4. Memorable Road/Hill Trip', txt: 'An early-morning highway journey out of Dhaka toward Sylhet or Chattogram where sudden rain forced a spontaneous route change.' },
   { id: 'a5', title: '5. Quiet Neighborhood Spot / Cafe', txt: 'A calm corner cafe or rooftop library in Banani or Dhanmondi where I unwind with a notebook and read on weekend mornings.' },
   { id: 'a6', title: '6. Everyday Tech Habit', txt: 'Using short evening voice memos and a simple task checklist app to reclaim focus after office hours.' },
@@ -4107,6 +4172,16 @@ const BENGALI_DRILLS = [
 ];
 
 const SPELL_20 = [
+  { id: 'p1', wrong: 'Simmilar', right: 'similar', category: 'Personal Trap', rule: "Observed Mock #1 Writing: single 'm' -> si-MI-lar.", reps: 0 },
+  { id: 'p2', wrong: 'siting aroun', right: 'sitting around', category: 'Personal Trap', rule: "Observed Mock #1 Writing: double 't' + final 'd' -> sit-TING a-round.", reps: 0 },
+  { id: 'p3', wrong: 'humanbeing', right: 'human being', category: 'Personal Trap', rule: "Observed Mock #1 Writing: ALWAYS two separate words -> 'human being'.", reps: 0 },
+  { id: 'p4', wrong: 'necesssary', right: 'necessary', category: 'Personal Trap', rule: "Observed Mock #1 Writing: one 'c', two 's' (never three 's') -> ne-ce-SS-ary.", reps: 0 },
+  { id: 'p5', wrong: 'Poeple', right: 'people', category: 'Personal Trap', rule: "Observed T2 Drill #1 (x2): 'eo' not 'oe' -> p-EO-ple (lowercase mid-sentence).", reps: 0 },
+  { id: 'p6', wrong: 'employess', right: 'employees', category: 'Personal Trap', rule: "Observed T2 Drill #1: double 'e' + single 's' -> em-ploy-EE-s.", reps: 0 },
+  { id: 'p7', wrong: 'Clerikal', right: 'clerical', category: 'Personal Trap', rule: "Observed T2 Drill #1: 'c' not 'k', lowercase mid-sentence -> cleri-CAL.", reps: 0 },
+  { id: 'p8', wrong: 'effortive', right: 'hard-working', category: 'Personal Trap', rule: "Observed T2 Drill #1 (non-word): replace with 'hard-working' or 'driven'.", reps: 0 },
+  { id: 'p9', wrong: 'tech savy', right: 'tech-savvy', category: 'Personal Trap', rule: "Observed T2 Drill #2: hyphen + double 'v' -> tech-sa-VV-y.", reps: 0 },
+  { id: 'p10', wrong: 'fasten', right: 'accelerate', category: 'Personal Trap', rule: "Observed T2 Drill #2 ('fasten their work'): use 'accelerate' or 'speed up'.", reps: 0 },
   { id: 'sp1', wrong: 'enviroment', right: 'environment', category: 'Writing T2', rule: "Keep the silent 'n' before 'm': en-vi-RON-ment.", reps: 0 },
   { id: 'sp2', wrong: 'governement', right: 'government', category: 'Writing T2', rule: "Keep 'n' before 'm': go-VERN-ment (never 'goverment').", reps: 0 },
   { id: 'sp3', wrong: 'accomodation', right: 'accommodation', category: 'Listening P1/W', rule: "Double 'c' AND double 'm': ac-com-mo-da-tion.", reps: 0 },
@@ -4339,31 +4414,159 @@ const READING_SETS = [
 
 const LEDGER_SEED = [
   {
-    id: 's1', dateOffsetDays: -2, test: 'BC Ready #1 (Diagnostic)', q: 'Reading P2 Q19 · TFNG',
-    stem: "Prompt claim: 'Private logistics firms paid higher fuel surcharges than public municipal bus agencies in 2024.' Passage excerpt: 'Municipal fuel costs rose by 18% over 2024, prompting private delivery fleets to adjust route pricing.' Choose TRUE / FALSE / NOT GIVEN.",
-    mine: 'FALSE', right: 'NOT GIVEN', reason: 'NOT GIVEN logic',
-    rule: "IF a TFNG statement compares A vs B ('higher than'), THEN check whether the passage states BOTH values or compares them directly — missing comparison = NOT GIVEN.",
+    id: 'lm2_q6', dateOffsetDays: -2, test: 'Listening Mock #2 (BC #821012 · Dec 3)', q: 'Listening P1 Q6 · Exact Spoken Name',
+    stem: "Audio (00:32, 01:02): '...sign up for our _____ deal for home internet services.' Do NOT infer a synonym — write the exact spoken package name.",
+    mine: 'BROADBAND', right: 'SAVER DEAL', reason: 'Paraphrase missed',
+    rule: "IF a Part 1 form asks for a package/plan name, THEN write the EXACT spoken words ('SAVER' / 'SAVER DEAL'), never an inferred category like 'BROADBAND'.",
     c48: false, c7: false, c21: false
   },
   {
-    id: 's2', dateOffsetDays: -2, test: 'Cambridge 19 T2 (Diagnostic)', q: 'Listening P4 Q36 · ONE WORD',
-    stem: "Complete the lecture note (ONE WORD): 'Fine volcanic _____ accumulate in distinct horizontal layers across the estuary floodplain.'",
-    mine: 'SEDIMENT', right: 'SEDIMENTS', reason: 'Spelling / Plural',
-    rule: "IF the gap sits immediately before a plural base verb without -s ('accumulate', 'alter', 'expand'), THEN lock plural -S on the countable noun during the 2m CBT review.",
+    id: 'lm2_q12', dateOffsetDays: -2, test: 'Listening Mock #2 (BC #821012 · Dec 3)', q: 'Listening P2 Q12 · Keyword-Glue MCQ',
+    stem: "Audio (01:18–01:26): 'I missed my bus connection... we met by chance eating in the same cheap restaurant.' Why did they meet? A) Travel problems | B) Met at the bus station | C) Shared a hotel",
+    mine: 'B', right: 'A', reason: 'Distractor',
+    rule: "IF an MCQ option glues two separate spoken words ('bus' + 'by chance' != 'at the bus station'), THEN reject keyword glue and pick the true meaning ('Travel problems').",
     c48: false, c7: false, c21: false
   },
   {
-    id: 's3', dateOffsetDays: 0, test: 'Cambridge 20 T1 (Practice)', q: 'Listening P3 Q24 · MCQ',
-    stem: 'Why did the two students switch from surveying bus passengers to tram riders? A) Tram data was less biased | B) Bus drivers refused consent | C) Professor Lee preferred cheaper tickets',
+    id: 'lm2_q13', dateOffsetDays: -2, test: 'Listening Mock #2 (BC #821012 · Dec 3)', q: 'Listening P2 Q13 · British Vocab Trap',
+    stem: "Audio (01:39): 'We ended up staying a fortnight in Mpanda.' How long did they stay? A) 1 night | B) 2 weeks | C) 1 month",
+    mine: 'A', right: 'B', reason: 'Paraphrase missed',
+    rule: "IF a British speaker says 'fortnight', THEN decode it immediately as 14 days / 2 weeks — never fall for the sound-alike trap 'night'.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'lm2_q17', dateOffsetDays: -2, test: 'Listening Mock #2 (BC #821012 · Dec 3)', q: 'Listening P2 Q17 · Fast-List Shift',
+    stem: "Audio (00:53): 'Funding now covers _____ for girls staying away from their families.' (A/B/C classroom rental vs D Accommodation)",
+    mine: 'C', right: 'D', reason: 'Distractor',
+    rule: "IF Part 2 rattles off a fast list of projects, THEN keep your cursor tracking the current target item instead of locking onto an earlier list phrase.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'lm2_q19', dateOffsetDays: -2, test: 'Listening Mock #2 (BC #821012 · Dec 3)', q: 'Listening P2 Q19 · British Idiom Trap',
+    stem: "Audio (00:41): 'Computers are a pipe dream for 10 years in the future.' What does this mean? B) Not expected for >=10 yrs | D) Supplied by govt",
+    mine: 'D', right: 'B', reason: 'Paraphrase missed',
+    rule: "IF a speaker calls something a 'pipe dream', THEN read it as unrealistic / unlikely for years — never 'currently supplied'.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'lm2_q24', dateOffsetDays: -2, test: 'Listening Mock #2 (BC #821012 · Dec 3)', q: 'Listening P3 Q24 · Matching Box Shift',
+    stem: "Part 3 Matching Box: You entered B for BOTH Q24 and Q25 when each letter is used once. What actually happened to the Q24 task?",
+    mine: 'B', right: 'F', reason: 'Distractor',
+    rule: "IF a matching box uses letters once, THEN cross off used letters in real time so Q25's letter never overwrites Q24 ('F: Passed to another member').",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'lm2_q29', dateOffsetDays: -2, test: 'Listening Mock #2 (BC #821012 · Dec 3)', q: 'Listening P3 Q29 · "But" Pivot Trap',
+    stem: "Audio (01:55–02:01): '...but I've already read the June 1905 one though, and noted the important bits.' Why skip that article? A) Peter already wrote down info | C) Need a more recent article",
     mine: 'C', right: 'A', reason: 'Distractor',
-    rule: "IF a Part 3 speaker says 'At first I assumed...' or 'Although X is cheaper...', THEN wait for turn closure ('until Prof. Lee pointed out / proved...') before locking your final letter.",
+    rule: "IF a Part 3 speaker pivots with 'but ... though, and noted the important bits', THEN map 'noted' -> 'already wrote down info' (A) and ignore the earlier decoy.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h1', dateOffsetDays: -2, test: 'Mock #1 Baseline (Nov 27–29)', q: 'Writing T1 · Paragraph Structure',
+    stem: 'You submitted Task 1 as a single unbroken text block (Band 5.0 CC ceiling). What is the mandatory 4-paragraph Academic Task 1 layout?',
+    mine: 'Single unbroken block', right: '4 paras: Intro -> Zero-Number Overview -> Body 1 (High/Rising) -> Body 2 (Low/Falling)', reason: 'Timing / 90s Bail',
+    rule: "IF writing Academic Task 1, THEN press Enter twice between 4 clear paragraphs (Intro, zero-number Overview, Body 1, Body 2) before checking anything else.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h2', dateOffsetDays: -2, test: 'Mock #1 Baseline (Nov 27–29)', q: 'Writing T1 · Data Support',
+    stem: 'Mock #1 Task 1 cited 0 percentage figures. How many concrete figures must Body 1 & Body 2 include?',
+    mine: '0 % figures', right: '>=6 exact figures or percentages with explicit comparisons', reason: 'Paraphrase missed',
+    rule: "IF writing Task 1 body paragraphs, THEN cite at least 6 exact figures/percentages paired with direct comparisons (never leave numbers out).",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h3', dateOffsetDays: -2, test: 'Mock #1 Baseline (Nov 27–29)', q: 'Writing T1 · Outside Speculation',
+    stem: 'Mock #1 Task 1 invented outside causes not printed in the chart. What is the strict Task 1 reporting rule?',
+    mine: 'Speculated why data changed', right: 'Report strictly WHAT changed and HOW MUCH — zero outside speculation', reason: 'NOT GIVEN logic',
+    rule: "IF tempted to explain WHY a Task 1 chart rose or fell, THEN delete the speculation immediately — report only visible trends and exact figures.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h4', dateOffsetDays: -2, test: 'Mock #1 Baseline (Nov 27–29)', q: 'Writing T2 · Prompt Coverage',
+    stem: 'Mock #1 Task 2 left the second prompt alternative unanswered. How do you guarantee full Task Response?',
+    mine: 'Answered only 1 side', right: 'Underline all prompt stems; Body 1 = View A, Body 2 = View B', reason: 'Paraphrase missed',
+    rule: "IF starting any Task 2 prompt, THEN underline every prompt part during the 5-min plan and map Body 1 to View A and Body 2 to View B.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h5', dateOffsetDays: -2, test: 'Writing T2 Drill #1 (Nov 30)', q: 'Writing T2 · Intro Thesis & Para 4 Bloat',
+    stem: 'Drill #1 omitted a direct opinion in Para 1 and bloated Para 4 to 113 words with new ideas and a proverb. Fix both.',
+    mine: 'No Para 1 thesis + 113w Para 4', right: 'Explicit verdict in final sentence of Para 1 + ~40w Para 4 (2–3 summary sentences, zero new ideas/proverbs)', reason: 'Timing / 90s Bail',
+    rule: "IF finishing Para 1, THEN write a direct stance sentence; IF writing Para 4, THEN cap it at ~40 words (2–3 sentences) mirroring Para 1 with zero new arguments.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h6', dateOffsetDays: -2, test: 'Mock #1 Baseline (Nov 27–29)', q: 'Listening P1 · Self-Correction Pivot',
+    stem: 'In Listening Part 1 you locked in the first number/date before the speaker self-corrected. What cues signal a flip?',
+    mine: 'Locked first number heard', right: 'Wait for "actually", "oh sorry", "no, wait" turn-closure pivots', reason: 'Distractor',
+    rule: "IF a Part 1/3 speaker gives a number or option early, THEN hold your pen/cursor until turn closure in case of 'actually / oh sorry / no, wait'.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h7', dateOffsetDays: -2, test: 'Mock #1 Baseline (Nov 27–29)', q: 'Listening P1 · Plural -s Check',
+    stem: 'You dropped final plural -s on Listening completion blanks. How do you protect every plural mark?',
+    mine: 'Dropped final -s', right: 'Check pre-blank grammar cues ("several ___") + dedicate final 2m CBT review to plurals & spelling', reason: 'Spelling / Plural',
+    rule: "IF a blank follows 'several / many / two' or precedes a plural verb, THEN lock final -S and verify every blank in the 2-minute CBT check.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h8', dateOffsetDays: -2, test: 'Mock #1 Baseline (Nov 27–29)', q: 'Listening P2 · Campus Map Orientation',
+    stem: 'Lost orientation midway through a Listening Part 2 Campus Map. What is the 30-second pre-audio anchor routine?',
+    mine: 'Read options randomly', right: 'Anchor cursor on "You are here" pre-audio and trace left/right/opposite physically', reason: 'Distractor',
+    rule: "IF a Listening Part 2 map appears, THEN lock N/S/E/W + 'You are here' during the 30s read-ahead and physically trace the route with your cursor.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h9', dateOffsetDays: -2, test: 'Mock #1 Baseline (Nov 27–29)', q: 'Reading · FALSE vs NOT GIVEN',
+    stem: 'Marked NOT GIVEN as FALSE by using outside background knowledge (Mock #1: 32/40). What separates FALSE from NOT GIVEN?',
+    mine: 'FALSE (outside knowledge)', right: 'FALSE = explicit contradiction in text; unmentioned = NOT GIVEN', reason: 'NOT GIVEN logic',
+    rule: "IF the passage does not explicitly contradict the statement, THEN choose NOT GIVEN — switch off outside world knowledge completely.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h10', dateOffsetDays: -2, test: 'Mock #1 Baseline (Nov 27–29)', q: 'Reading · Matching Headings Time Leak',
+    stem: 'Overspent 4+ minutes on one stubborn Matching Headings item. What is your hard stop rule?',
+    mine: '4+ min on 1 question', right: '90-second bail rule: guess, Flag for Review, and protect easier marks', reason: 'Timing / 90s Bail',
+    rule: "IF a Reading question hits 90 seconds without proof, THEN pick best guess, Flag for Review, and move immediately to protect Passage 3 time.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h11', dateOffsetDays: -1, test: 'Speaking Mock #1 (18 Clips)', q: 'Speaking GRA · "Though ... but" Double Conjunction',
+    stem: 'Fix your observed Mock #1 Part 3 sentence: "Though the film industry has grown, but it still lacks oversight."',
+    mine: 'Though ... but', right: 'Drop "but" after "though/although": "Although the film industry has grown, it still lacks oversight."', reason: 'Spelling / Plural',
+    rule: "IF you start a spoken or written sentence with 'Though' or 'Although', THEN NEVER say 'but' in the second clause.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h12', dateOffsetDays: -1, test: 'Speaking Mock #1 (18 Clips)', q: 'Speaking GRA · Subject-Verb Agreement',
+    stem: 'Fix your observed Mock #1 slips: "most of the people doesn\'t", "film industry are", "reels wasn\'t", "things that is".',
+    mine: "people doesn't / industry are / reels wasn't", right: "most people don't / the film industry is / reels weren't / things that are", reason: 'Spelling / Plural',
+    rule: "IF speaking about plural groups ('people', 'reels', 'things'), THEN lock plural verbs ('don't', 'weren't', 'are'); singular 'industry' takes 'is'.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h13', dateOffsetDays: -1, test: 'Speaking Mock #1 (18 Clips)', q: 'Speaking LR · Uncountables & Word Forms',
+    stem: 'Fix observed Mock #1 slips: "musics", "fightings", "very stimulant", "that much of time / books".',
+    mine: 'musics / fightings / very stimulant', right: 'music / fight scenes / very stimulating / much time / many books', reason: 'Spelling / Plural',
+    rule: "IF using 'music' or 'time', THEN keep uncountable ('music', 'much time'); say 'action films', 'fight scenes', 'very stimulating', and 'many books'.",
+    c48: false, c7: false, c21: false
+  },
+  {
+    id: 'h14', dateOffsetDays: -1, test: 'Speaking Mock #1 (18 Clips)', q: 'Speaking FC · Cutoffs & Part 2 Plot Dump',
+    stem: 'Mock #1 Part 1 got cut off at 23–25s, Follow-up spent 24s without answering "when", and Part 2 (Primal Fear) was 100% plot. Fix all three.',
+    mine: 'Cutoffs + 100% plot summary', right: 'P1 in 15–20s; answer follow-ups in first 5s; P2 = 30s Setup -> 60s Twist -> 30s Personal Impact', reason: 'Timing / 90s Bail',
+    rule: "IF answering Speaking Part 1, THEN land cleanly in 15–20s; IF answering Part 2, THEN hold 30s Setup -> 60s Twist -> 30s Personal Impact.",
     c48: false, c7: false, c21: false
   }
 ];
 
 const WS_SEED = [
-  { id: 'ws_s1', dateOffsetDays: -1, task: 'Opinion Task 2 — Remote Work Productivity', c: [6, 7, 7, 6], ov: 6.5, fix: "Target 7.5 (TR:8 · GRA:7+): 1) Explain why your example proves the main claim (TR) · 2) Fix 4 missing a/the articles before singular nouns (GRA) · 3) Swap mechanical 'Moreover' for 'This shift' (CC)." },
-  { id: 'ws_s2', dateOffsetDays: 0, task: 'Speaking P2 + P3 — Cross-Team Deadline + Workplace Boundaries', c: [6, 7, 7, 7], ov: 6.5, fix: "Internal criterion avg 6.75 -> rounds DOWN to 6.5! Target 7.5+ (FC:8 · GRA:7+): 1) Replace 'uhh' fillers with silent 0.5s breath pauses (FC) · 2) Lock past-tense -ed verbs across Part 2 story (GRA) · 3) Add Contrast step in Part 3 OREC." }
+  { id: 'ws_d2', date: '2026-12-01', task: 'Writing T2 Drill #2 — AI & Employment (256w · 4 paras)', c: [6, 6, 6, 5.5], ov: 6.0, fix: "Up +0.5 vs Drill #1! Next to Band 7.0: 1) Add 1 concrete example per body (TR) · 2) Mirror Para 1 thesis in Conclusion with zero new ideas (TR) · 3) Fix 'accelerate', 'tech-savvy', 'new businesses are', 'people who know', 'a paradigm shift', and punctuation spacing (LR/GRA)." },
+  { id: 'ws_d1', date: '2026-11-30', task: 'Writing T2 Drill #1 — AI & Employment (275w · 4 paras)', c: [5.5, 6, 5.5, 5], ov: 5.5, fix: "Broke single-block ceiling! Fixes carried forward: 1) State clear thesis in Para 1 · 2) Trim 113w Conclusion to ~40w with zero proverbs · 3) Fix 'jobs have', 'people who have', zero 'when + will', and 4 spelling traps (people/employees/clerical/hard-working)." },
+  { id: 'ws_sp1', date: '2026-11-29', task: 'Speaking Mock #1 (18 Clips: P1 Health · P2 Primal Fear · P3 TV/Film)', c: [6.5, 7, 6, 6.5], ov: 6.5, fix: "Strongest in Part 3 (7.0 ideas)! Target 7.5: 1) Drop 'but' after 'though' (GRA) · 2) Fix 'people don't / film industry is / reels weren't' (GRA) · 3) Fix 'music / fight scenes / very stimulating' (LR) · 4) P2 30s Setup -> 60s Twist -> 30s Impact + answer follow-ups in first 5s (FC)." },
+  { id: 'ws_m1', date: '2026-11-28', task: 'Writing Mock #1 Baseline (T1 5.0 · T2 5.0)', c: [5, 5, 5, 5], ov: 5.0, fix: "Baseline diagnostic: 1) Separate into 4 clear paragraphs · 2) Cite >=6 exact % figures in T1 with zero outside speculation · 3) Answer both prompt alternatives in T2 · 4) Drill 4 spelling traps (similar, sitting around, human being, necessary)." }
 ];
 
 const QUIZ_24 = [
@@ -4627,7 +4830,7 @@ function hydrateLedgerSeed() {
 function hydrateWsSeed() {
   return WS_SEED.map(item => ({
     id: item.id,
-    date: offsetTodayISO(item.dateOffsetDays || 0),
+    date: item.date || offsetTodayISO(item.dateOffsetDays || 0),
     task: item.task,
     c: [...item.c],
     ov: item.ov,
@@ -4635,15 +4838,64 @@ function hydrateWsSeed() {
   }));
 }
 
+const PERSONAL_SYNC_REV = 20261203;
+const PERSONAL_COMPLETED_KEYS = [
+  'd1_t1', 'd1_t2', 'd1_t3', 'd1_t4',
+  'd2_t1', 'd2_t2', 'd2_t3', 'd2_t4', 'd2_t5',
+  'd3_t1', 'd3_t2', 'd3_t3', 'd3_t4'
+];
+const PERSONAL_MOCKS_SEED = {
+  M1: { src: 'BC IELTS Ready Baseline (Nov 27–29)', lRaw: 24, rRaw: 32, lB: 6.0, rB: 7.0, wB: 5.0, sB: 6.5, sum: 24.5, overall: 6.0, spareR: 0, spareW: 0 },
+  M2: { src: 'Dec 3 Checkpoint (BC #821012 L 31/40 + T2 Drill #2 6.0)', lRaw: 31, rRaw: 32, lB: 7.0, rB: 7.0, wB: 6.0, sB: 6.5, sum: 26.5, overall: 6.5, spareR: 2, spareW: 2 }
+};
+
+function applyPersonalSyncDec3(s, prevRev) {
+  s.examDate = '2026-12-12';
+  PERSONAL_COMPLETED_KEYS.forEach(k => { s.completedTasks[k] = true; });
+  Object.assign(s.missionsDone, { D1: true, D2: true, D3: true });
+  if (s.missionGates.D1 === undefined) s.missionGates.D1 = 1;
+  if (s.missionGates.D2 === undefined) s.missionGates.D2 = 1;
+  if (s.missionGates.D3 === undefined) s.missionGates.D3 = 0;
+  ['2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-03'].forEach(d => { s.activeDays[d] = true; });
+  if (!s.mocks.M1) s.mocks.M1 = { ...PERSONAL_MOCKS_SEED.M1 };
+  if (!s.mocks.M2) s.mocks.M2 = { ...PERSONAL_MOCKS_SEED.M2 };
+  if (prevRev < PERSONAL_SYNC_REV) {
+    if ((s.selectedDay || 1) < 4) s.selectedDay = 4;
+    if (!s.wdojoPromptId || s.wdojoPromptId === 't1_line') s.wdojoPromptId = 't2_ai_emp';
+    if (!s.activeSpellId || s.activeSpellId === 'sp1') s.activeSpellId = 'p1';
+    const existingIds = new Set((s.blacklist || []).map(x => x.id));
+    const missingPersonal = SPELL_20.filter(x => !existingIds.has(x.id) && !(s.deletedSpellIds || []).includes(x.id)).map(x => ({ ...x }));
+    if (missingPersonal.length) {
+      const pFirst = missingPersonal.filter(x => x.id.startsWith('p'));
+      const rest = (s.blacklist || []).concat(missingPersonal.filter(x => !x.id.startsWith('p')));
+      s.blacklist = [...pFirst, ...rest];
+    }
+    const oldPlaceholderErrs = new Set(['s1', 's2', 's3']);
+    const customErrs = (s.lrErrors || []).filter(e => !oldPlaceholderErrs.has(e.id));
+    const syncedErrs = hydrateLedgerSeed();
+    const seenErrIds = new Set(customErrs.map(e => e.id));
+    s.lrErrors = [...customErrs, ...syncedErrs.filter(e => !seenErrIds.has(e.id))];
+
+    const oldPlaceholderWs = new Set(['ws_s1', 'ws_s2']);
+    const customWs = (s.wsLogs || []).filter(w => !oldPlaceholderWs.has(w.id));
+    const syncedWs = hydrateWsSeed();
+    const seenWsIds = new Set(customWs.map(w => w.id));
+    s.wsLogs = [...customWs, ...syncedWs.filter(w => !seenWsIds.has(w.id))];
+  }
+  s.personalSyncRev = PERSONAL_SYNC_REV;
+  return s;
+}
+
 function createDefaultState() {
-  return {
+  const s = {
+    personalSyncRev: PERSONAL_SYNC_REV,
     stage: 'today',
     startView: 'today',
     railCollapsed: false,
     autoCollapseSim: false,
     simRailExpanded: false,
     busyFloorActive: false,
-    activeDays: {},
+    activeDays: { '2026-11-28': true, '2026-11-29': true, '2026-11-30': true, '2026-12-01': true, '2026-12-03': true },
     labSub: 'rubrics',
     simMode: 'writing',
     radarSub: 'due',
@@ -4653,12 +4905,12 @@ function createDefaultState() {
     weekend: 'fri_sat',
     radarSchedule: 'sprint',
 
-    selectedDay: 1,
+    selectedDay: 4,
     completedTasks: {},
     missionSteps: {},
-    missionGates: {},
+    missionGates: { D1: 1, D2: 1, D3: 0 },
     missionGateDrafts: {},
-    missionsDone: {},
+    missionsDone: { D1: true, D2: true, D3: true },
     dayActualMins: {},
     dayNotes: {},
 
@@ -4668,7 +4920,7 @@ function createDefaultState() {
     bengaliDrillAns: {},
     blacklist: SPELL_20.map(x => ({ ...x })),
     deletedSpellIds: [],
-    activeSpellId: 'sp1',
+    activeSpellId: 'p1',
 
     readingSetIdx: 0,
     readingMode: '20',
@@ -4687,7 +4939,7 @@ function createDefaultState() {
     listeningGradedBySet: {},
     scratchNotes: [],
 
-    wdojoPromptId: 't1_line',
+    wdojoPromptId: 't2_ai_emp',
     wdojoText: '',
     wdojoDrafts: {},
     wdojoSkeletons: {},
@@ -4711,11 +4963,13 @@ function createDefaultState() {
     collocViewMode: 'srs',
     focusDueOnly: true,
     checkerState: { mod: 'Reading', test: '', mine: '', key: '', reasons: {}, rules: {}, marked: false, savedSig: '' },
-    mocks: {},
+    mocks: { M1: { ...PERSONAL_MOCKS_SEED.M1 }, M2: { ...PERSONAL_MOCKS_SEED.M2 } },
     testdayChecks: {},
     appliedVideos: {},
     reviewedLinks: {}
   };
+  PERSONAL_COMPLETED_KEYS.forEach(k => { s.completedTasks[k] = true; });
+  return s;
 }
 
 function safeSelfBand(v, fb = 7) {
@@ -5201,6 +5455,13 @@ function migrateV4toV5(raw) {
     marked: !!rawChk.marked,
     savedSig: typeof rawChk.savedSig === 'string' ? rawChk.savedSig : (typeof rawChk.saved === 'string' ? rawChk.saved : '')
   };
+
+  const prevSyncRev = Number(raw.personalSyncRev || 0);
+  if (prevSyncRev < PERSONAL_SYNC_REV) {
+    applyPersonalSyncDec3(s, prevSyncRev);
+  } else {
+    s.personalSyncRev = prevSyncRev;
+  }
 
   return s;
 }
@@ -7838,6 +8099,10 @@ function runWritingHeuristics(txt, prompt) {
   if (t === 'T1' && paras.length < 3) reds.push(`Only ${paras.length} paragraph(s) — separate Intro, Overview, and 1–2 Body groups (CC ceiling).`);
   if (t === 'T2' && paras.length < 4) reds.push(`Only ${paras.length} paragraph(s) — structure as Intro, Body 1, Body 2, Conclusion (CC ceiling).`);
 
+  if (t === 'T1' && !/\d|%/.test(cleanTxt)) {
+    reds.push('0 figures/percentages cited in Task 1 — include at least 6 exact figures or percentages with comparisons.');
+  }
+
   if (t === 'T1' && paras.length >= 2) {
     const ov = paras.find((p, i) => i > 0 && WRITING_DIAGNOSTIC_RULES.t1OverviewRegex.test(p));
     if (!ov) reds.push('Missing Task 1 Overview! May 2023 Descriptors hard-cap TA at Band 5.0–6.0 without a clear Overview.');
@@ -7851,10 +8116,10 @@ function runWritingHeuristics(txt, prompt) {
 
   if (t === 'T2' && paras.length >= 1) {
     const id = prompt.id || '';
-    const needsIntroStance = id.startsWith('t2_op') || id.startsWith('t2_dis') || id.startsWith('t2_ad');
+    const needsIntroStance = id.startsWith('t2_op') || id.startsWith('t2_dis') || id.startsWith('t2_ad') || id.startsWith('t2_ai');
     if (needsIntroStance) {
       if (!WRITING_DIAGNOSTIC_RULES.t2StanceRegex.test(paras[0])) {
-        reds.push('Missing explicit authorial stance in Intro! (Video #49 Discussion Intro omission is overruled: state your own position in Paragraph 1.)');
+        reds.push('Missing explicit authorial stance in Intro! State your own position clearly in Paragraph 1.');
       } else {
         greens.push('Explicit authorial stance detected in Paragraph 1.');
       }
@@ -7864,6 +8129,12 @@ function runWritingHeuristics(txt, prompt) {
     }
     if (id.startsWith('t2_ps') && /\b(i agree|i disagree)\b/i.test(paras[0])) {
       ambers.push('Problem-Solution prompt: do NOT write "I agree/disagree" — preview causes and concrete solutions.');
+    }
+    if (paras.length >= 4) {
+      const conclWords = paras[paras.length - 1].trim().split(/\s+/).filter(Boolean).length;
+      if (conclWords > 65) {
+        ambers.push(`Overlong Conclusion (${conclWords}w > 65w) — keep Para 4 to ~40 words (2–3 summary sentences mirroring Para 1 with zero new ideas or proverbs).`);
+      }
     }
   }
 
@@ -7896,11 +8167,32 @@ function runWritingHeuristics(txt, prompt) {
   WRITING_DIAGNOSTIC_RULES.bengaliPluralMismatchRegex.lastIndex = 0;
   if (plurMis.length > 0) ambers.push(`Bengali-L1 plural mismatch (${plurMis.join(', ')}): add plural -s/-es after plural quantifier.`);
 
-  // Exclude sp15 ("sediment") which is valid singular/uncountable in Task 2 essays
-  const spellChecks = SPELL_20.filter(x => x.id !== 'sp15').map(x => x.wrong.toLowerCase());
-  const tokenSet = new Set(cleanTxt.toLowerCase().replace(/[^a-z\s'-]/g, ' ').split(/\s+/).filter(Boolean));
-  const spellHits = spellChecks.filter(w => tokenSet.has(w));
+  // Exclude sp15 ("sediment") and p10 ("fasten" only flagged in "fasten ... work" context below)
+  const spellChecks = SPELL_20.filter(x => x.id !== 'sp15' && x.id !== 'p10').map(x => x.wrong.toLowerCase());
+  const lowTxt = cleanTxt.toLowerCase();
+  const tokenSet = new Set(lowTxt.replace(/[^a-z\s'-]/g, ' ').split(/\s+/).filter(Boolean));
+  const spellHits = spellChecks.filter(w => (w.includes(' ') ? lowTxt.includes(w) : tokenSet.has(w)));
   if (spellHits.length > 0) reds.push(`Spellcheck-OFF Blacklist hits: ${spellHits.join(', ')} — fix exact spelling!`);
+
+  // Personal Forensic Mechanics & Grammar Checks (from Mock #1 + Drills #1/#2)
+  const whenWill = cleanTxt.match(/\bwhen\s+[a-z]+\s+will\b/gi) || [];
+  if (whenWill.length) reds.push(`Grammar trap ("${whenWill[0]}"): use present simple after "when" (never "when + will").`);
+
+  const thoughBut = cleanTxt.match(/\b(?:even\s+)?(?:though|although)\b[^.!?\n]{3,90}\bbut\b/gi) || [];
+  if (thoughBut.length) reds.push('Double conjunction ("though/although ... but") — delete "but".');
+
+  const agrSlips = cleanTxt.match(/\b(?:(?:jobs|businesses|startups|employees|people\s+who)\s+(?:has|is|was|knows|does(?:n't|nt)?)|new\s+business\s+are)\b/gi) || [];
+  if (agrSlips.length) reds.push(`Subject-verb agreement slip (${agrSlips.slice(0, 3).join(', ')}) — match plural subjects with plural verbs (have/know/are/do).`);
+
+  const lexSlips = [...new Set((cleanTxt.match(/\b(?:on the contrast|in the conclusion|freshers|juniors?\s+(?:level|position)s?|fasten\s+(?:their|the|our)\s+work)\b/gi) || []).map(x => x.toLowerCase()))];
+  if (lexSlips.length) ambers.push(`Personal phrasing fix (${lexSlips.join(', ')}): swap for "In contrast", "In conclusion", "graduates", "junior positions", "accelerate their work".`);
+
+  if (/\bi\b/.test(cleanTxt) || /\b(?:ai|Ai)\b/.test(cleanTxt)) {
+    ambers.push('Capitalization check: capitalize standalone "I" and acronym "AI" everywhere.');
+  }
+  if (/\s+[.,;:!?]/.test(cleanTxt) || /[a-z]\.[A-Z]/.test(cleanTxt)) {
+    ambers.push('Punctuation spacing: remove space before punctuation (" .") and add a space after every period.');
+  }
 
   return { wc, paras: paras.length, sents: sents.length, meanW: Number(meanW.toFixed(1)), complexCount, reds, ambers, greens };
 }
@@ -8929,6 +9221,19 @@ function runSpeakingAuditLogic(transcript, part, opts = {}) {
   const idioms = clean.match(SPEAKING_AUDIT_RULES.bannedIdiomRegex) || [];
   if (idioms.length > 0) issues.push(`Forced cliché idiom (${idioms.join(', ')}) — replace with natural spoken chunks (Myth S3).`);
 
+  // Personal Speaking Mock #1 trap detectors (GRA + LR)
+  if (/\b(?:even\s+)?(?:though|although)\b[^.!?\n]{3,90}\bbut\b/i.test(clean)) {
+    issues.push('Double conjunction ("though/although ... but") — drop "but" for clean complex clauses.');
+  }
+  const spAgr = clean.match(/\b(?:people\s+doesn't|film\s+industry\s+are|reels\s+wasn't|things\s+that\s+is|is\s+makes)\b/gi) || [];
+  if (spAgr.length) {
+    issues.push(`Agreement slip (${spAgr.join(', ')}) — use "most people don't / film industry is / reels weren't / things that are".`);
+  }
+  const spLex = clean.match(/\b(?:musics|fightings|very\s+stimulant|that\s+much\s+of\s+(?:time|books)|anyones|until\s+and\s+unless|most\s+favourite)\b/gi) || [];
+  if (spLex.length) {
+    issues.push(`Lexical slip (${spLex.join(', ')}) — use uncountable "music", "fight scenes", "very stimulating", "much time / many books", "anyone", "unless", "favourite".`);
+  }
+
   if (part === 'P1') {
     if (wc < 15) issues.push(`Too short for Part 1 (${wc}w < 15w) — expand to 2–3 natural sentences (Myth S4).`);
     else if (wc > 90) issues.push(`Over-rehearsed Part 1 length (${wc}w > 90w) — keep Part 1 concise (15–20s).`);
@@ -9594,6 +9899,55 @@ function renderMockList() {
         </div>
         <span class="${gates.safeOk ? 'tag-success' : 'tag-warning'} text-caption">${gates.safeOk ? 'READY (8.0+ LOCKED)' : `${gates.n}/5 mocks`}</span>
       </div>`;
+  }
+  const diagSummaryEl = document.getElementById('personal-diagnostic-summary');
+  if (diagSummaryEl) {
+    const m1 = state.mocks.M1 || PERSONAL_MOCKS_SEED.M1;
+    const m2 = state.mocks.M2 || PERSONAL_MOCKS_SEED.M2;
+    diagSummaryEl.innerHTML = `
+      <details class="card-sub flex-col gap-xs">
+        <summary class="cursor-pointer font-semi text-primary">Verified Progress Snapshot (Mock #1 ${m1.overall.toFixed(1)} &rarr; Dec 3 Checkpoint ${m2.overall.toFixed(1)} &rarr; Target 8.0)</summary>
+        <div class="grid-4 mt-xs">
+          <div class="card p-sm"><strong>Listening</strong><div>${m1.lB.toFixed(1)} (${m1.lRaw}/40) &rarr; <strong class="text-success">${m2.lB.toFixed(1)} (${m2.lRaw}/40)</strong></div><span class="text-muted">Target: 8.5 (37/40, -6 Qs left)</span></div>
+          <div class="card p-sm"><strong>Reading</strong><div><strong>${m2.rB.toFixed(1)} (${m2.rRaw}/40)</strong></div><span class="text-muted">Target: 8.5 (37/40, fix NG + 90s bail)</span></div>
+          <div class="card p-sm"><strong>Writing</strong><div>${m1.wB.toFixed(1)} &rarr; 5.5 &rarr; <strong class="text-success">${m2.wB.toFixed(1)}</strong></div><span class="text-muted">Target: 7.0 (examples + GRA)</span></div>
+          <div class="card p-sm"><strong>Speaking</strong><div><strong>${m2.sB.toFixed(1)}</strong> (FC 6.5 · LR 7 · GRA 6 · PR 6.5)</div><span class="text-muted">Target: 7.5 (kill though..but + agr)</span></div>
+        </div>
+      </details>
+      <details class="card-sub flex-col gap-xs">
+        <summary class="cursor-pointer font-semi text-primary">Listening Mock #2 Audit (BC #821012: 31/40 = Band 7.0 · 9 Misses Across 4 Buckets)</summary>
+        <div class="mt-xs flex-col gap-xs">
+          <div><strong>Breakdown:</strong> Part 1: 9/10 &middot; Part 2: 6/10 &middot; Part 3: 8/10 &middot; Part 4: 8/10 &mdash; zero capitalization or plural -s drops; all 7 known misses seeded in Questions to redo.</div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Listening Mock 2 miss ledger"><table><thead><tr><th>Q#</th><th>Part</th><th>Yours</th><th>Key</th><th>Trap Bucket</th></tr></thead><tbody>
+            <tr><td>Q6</td><td>P1</td><td>BROADBAND</td><td><strong>SAVER / SAVER DEAL</strong></td><td>Inference instead of exact spoken phrase</td></tr>
+            <tr><td>Q12</td><td>P2</td><td>B</td><td><strong>A (Travel problems)</strong></td><td>Keyword glue ("bus" + "by chance")</td></tr>
+            <tr><td>Q13</td><td>P2</td><td>A (1 night)</td><td><strong>B (2 weeks)</strong></td><td>British vocab ("fortnight" = 14 days)</td></tr>
+            <tr><td>Q17</td><td>P2</td><td>C</td><td><strong>D (Accommodation)</strong></td><td>Fast-list cursor shift</td></tr>
+            <tr><td>Q19</td><td>P2</td><td>D</td><td><strong>B (&ge;10 yrs / unrealistic)</strong></td><td>British idiom ("pipe dream")</td></tr>
+            <tr><td>Q24</td><td>P3</td><td>B</td><td><strong>F (Passed to member)</strong></td><td>Duplicate letter (reused Q25's B)</td></tr>
+            <tr><td>Q29</td><td>P3</td><td>C</td><td><strong>A (Already noted bits)</strong></td><td>"But ... though, and noted" pivot</td></tr>
+            <tr><td>Q35/Q37</td><td>P4</td><td>KALEIM / TRANSPORT</td><td>Verify BC P4 key</td><td>Unfamiliar terrain noun / broad synonym</td></tr>
+          </tbody></table></div>
+        </div>
+      </details>
+      <details class="card-sub flex-col gap-xs">
+        <summary class="cursor-pointer font-semi text-primary">Speaking Mock #1 (18 Clips) + 18 High-ROI Rules Reference</summary>
+        <div class="grid-2 mt-xs">
+          <div class="card p-sm flex-col gap-xs">
+            <strong>Speaking 18-Clip Summary (Overall 6.5)</strong>
+            <div><strong>Part 1 (6.0):</strong> Good confidence; stop trailing off after examples and land in 15–20s.</div>
+            <div><strong>Part 2 Primal Fear (6.0):</strong> Strong lexis (<em>prowess, allegations</em>); switch from 100% plot to 30s Setup / 60s Twist / 30s Impact; answer follow-ups inside 5s.</div>
+            <div><strong>Part 3 (7.0 ideas):</strong> Strong analogies (five senses, 2008 GFC, Omega/Bond); drop <em>"but"</em> after <em>"though"</em> and fix subject-verb + uncountables.</div>
+          </div>
+          <div class="card p-sm flex-col gap-xs">
+            <strong>Core Pre-Exam Habits</strong>
+            <div>&bull; T2: Intro thesis + 1 PEEL idea + ~40w Conclusion + 3m Proofread Gate.</div>
+            <div>&bull; T1: Strict 4 paras (zero-number Overview) + &ge;6 exact figures + zero speculation.</div>
+            <div>&bull; L/R: Steal 30s breaks for Part 3, Shark Rule, 90s bail, and Reading 15/20/25 split.</div>
+            <div>&bull; Dec 11: Hard stop 6:00 PM, English-only day, confirm Passport/Smart NID + 8h sleep.</div>
+          </div>
+        </div>
+      </details>`;
   }
   document.getElementById('mock-list').innerHTML = ks.map(k => {
     const m = state.mocks[k];
